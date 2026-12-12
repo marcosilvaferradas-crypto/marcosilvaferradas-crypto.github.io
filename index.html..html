@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffd91a">
+<title>Brass Burger | Pide en línea</title>
+<style>
+:root{--yellow:#ffda1a;--red:#c91f32;--ink:#261c18;--cream:#fff9e7;--muted:#786e62;--line:#eee3c7;--green:#167a45}
+*{box-sizing:border-box}body{margin:0;background:#fffdf7;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--yellow);padding:22px 18px 18px;border-bottom:5px solid var(--red)}
+.top{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:58px;height:58px;border:3px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-weight:1000;font-size:24px;background:#ffe978}
+.brand h1{font-size:clamp(24px,4vw,38px);margin:0;color:var(--red);font-weight:1000;letter-spacing:-1.5px}.brand p{margin:3px 0 0;font-size:12px;font-weight:bold;letter-spacing:2px}
+.cart-pill{border:0;background:var(--red);color:white;border-radius:999px;padding:12px 17px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.hero{max-width:1120px;margin:22px auto 12px;padding:0 18px}.hero h2{font-size:clamp(25px,4vw,36px);margin:0 0 6px;color:var(--red)}.hero p{margin:0;color:var(--muted)}
+.wrap{max-width:1120px;margin:auto;padding:10px 18px 60px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:25px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 16px;position:sticky;top:0;background:#fffdf7;z-index:3}
+.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 16px;font-weight:bold;white-space:nowrap;cursor:pointer}.tab.active{background:var(--red);border-color:var(--red);color:white}
+.section-title{font-size:22px;color:var(--red);margin:12px 0}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.product{border:1px solid var(--line);border-radius:16px;background:white;padding:16px;display:flex;flex-direction:column;min-height:190px;box-shadow:0 3px 12px #5a39100a}
+.product h3{font-size:18px;margin:0 0 8px;color:var(--red)}.product p{font-size:13px;line-height:1.45;color:#665c51;margin:0 0 14px;flex:1}
+.product-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:20px;font-weight:900}.add{border:0;background:var(--yellow);color:var(--red);border-radius:10px;padding:10px 14px;font-weight:900;cursor:pointer}.add:hover{filter:brightness(.96)}
+.drink-note{background:#fff3bc;border:1px dashed #e4bd2e;padding:16px;border-radius:14px;line-height:1.5}
+.cart{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;height:max-content;position:sticky;top:65px;box-shadow:0 5px 20px #5a39100b}.cart h2{margin:0 0 14px;color:var(--red)}.empty{color:var(--muted);font-size:14px;padding:16px 0}.cart-item{border-bottom:1px solid var(--line);padding:11px 0}.cart-row{display:flex;justify-content:space-between;gap:8px;font-weight:bold}.cart-sub{font-size:12px;color:var(--muted);margin:5px 0}.qty{display:flex;align-items:center;gap:9px;margin-top:8px}.qty button{width:27px;height:27px;border:1px solid var(--line);border-radius:7px;background:#fff7d6;font-weight:bold;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;border-top:2px solid var(--ink);padding-top:14px;margin-top:12px}
+.checkout{width:100%;margin-top:15px;background:var(--green);color:white;border:0;border-radius:11px;padding:14px;font-weight:bold;font-size:15px;cursor:pointer}.clear{width:100%;margin-top:8px;background:white;border:1px solid var(--line);padding:10px;border-radius:10px;cursor:pointer;color:var(--muted)}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.modal{background:white;border-radius:18px;padding:22px;width:min(480px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 8px;color:var(--red)}.modal p{font-size:14px;color:var(--muted);line-height:1.45}.modal label{display:block;font-weight:bold;margin:14px 0 6px}.modal input,.modal textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit}.modal textarea{min-height:78px;resize:vertical}.modal-actions{display:flex;gap:9px;margin-top:16px}.modal-actions button{flex:1;padding:12px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}.cancel{background:#f1eee6}.confirm{background:var(--red);color:white}
+footer{text-align:center;padding:22px;background:var(--yellow);color:var(--red);font-weight:bold}
+@media(max-width:780px){.wrap{grid-template-columns:1fr}.cart{position:static;grid-row:1}.products{grid-template-columns:1fr 1fr}}
+@media(max-width:470px){.products{grid-template-columns:1fr}.brand p{letter-spacing:1px}.cart-pill{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">BB</div><div><h1>BRASS BURGER</h1><p>HAMBURGUESAS • HECHAS CON ACTITUD</p></div></div><button class="cart-pill" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 Mi pedido <span id="cartCount">0</span></button></div></header>
+<div class="hero"><h2>¡Arma tu pedido!</h2><p>Elige tus burgers favoritas y agrégalas al carrito.</p></div>
+<div class="wrap">
+<main>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-cat="burgers">🍔 Burgers</button><button class="tab" data-cat="combos">🍟 Combos</button><button class="tab" data-cat="extras">Adicionales</button><button class="tab" data-cat="bebidas">🥤 Bebidas</button>
+</nav>
+<div id="menu"></div>
+</main>
+<aside class="cart" id="cart"><h2>Tu pedido</h2><div id="cartItems"><div class="empty">Aún no agregaste productos.</div></div><div class="total"><span>Total</span><span id="total">S/ 0.00</span></div><button class="checkout" onclick="checkout()">Continuar pedido</button><button class="clear" onclick="clearCart()">Vaciar carrito</button><p style="font-size:11px;color:#887d70;line-height:1.4">El pedido se prepara para compartir por WhatsApp. Confirma disponibilidad y datos de entrega al coordinar.</p></aside>
+</div>
+<footer>BRASS BURGER · GRACIAS POR ELEGIRNOS</footer>
+<div class="overlay" id="overlay"><div class="modal"><h2 id="modalTitle">Producto</h2><p id="modalDesc"></p><div id="choiceWrap" style="display:none"><label for="choiceInput">Elige tu hamburguesa</label><select id="choiceInput" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"></select></div><label for="qtyInput">Cantidad</label><input id="qtyInput" type="number" min="1" value="1"><label for="notesInput">Personaliza tu pedido (opcional)</label><textarea id="notesInput" placeholder="Ej.: sin cebolla, término de la carne, indicaciones..."></textarea><div class="modal-actions"><button class="cancel" onclick="closeModal()">Cancelar</button><button class="confirm" onclick="confirmAdd()">Agregar</button></div></div></div>
+<script>
+const products=[
+{name:"Brass Burger",cat:"burgers",price:32,desc:"Pan artesanal de papa amarilla, (2) 120 gr de carne, cebolla caramelizada, tocino crujiente, piña y salsa secreta."},
+{name:"Aloha",cat:"burgers",price:24,desc:"Pan artesanal de papa amarilla, (2) 120 gr de carne, queso cheddar, queso edam, piña caramelizada y salsa secreta."},
+{name:"Explosion",cat:"burgers",price:24,desc:"Pan artesanal de papa amarilla, (2) 120 gr de carne, cebolla caramelizada, tocino crujiente y salsa secreta."},
+{name:"Americana",cat:"burgers",price:27,desc:"Pan artesanal de papa amarilla, 120 gr de carne, queso cheddar, queso edam, cebolla crocante, tomate y salsa secreta."},
+{name:"Double",cat:"burgers",price:27,desc:"Pan artesanal de papa amarilla, (2) 120 gr de carne, queso cheddar, queso edam, mermelada de tocino, pickles y salsa secreta."},
+{name:"Smokehouse",cat:"burgers",price:24,desc:"Pan artesanal de papa amarilla, 120 gr carne, queso cheddar, queso edam, tocino crocante, salsa BBQ, cebolla crocante, tomate y salsa secreta."},
+{name:"Royal Brass",cat:"burgers",price:27,desc:"Pan artesanal de papa amarilla, (2) 120 gr de carne, queso cheddar, queso edam, huevo frito."},
+{name:"La Spicy",cat:"burgers",price:28,desc:"Pan artesanal de papa amarilla, (2) 120 gr de carne, queso cheddar, queso edam, jalapeños, cebolla crocante, tomate y salsa secreta."},
+{name:"Combo Brass 1",cat:"combos",price:30,desc:"Elige una hamburguesa: Aloha, Explosion o Smokehouse + porción de papas fritas.",choices:["Aloha","Explosion","Smokehouse"]},
+{name:"Combo Brass 2",cat:"combos",price:32,desc:"Elige una hamburguesa: Royal Brass, La Spicy, Americana o Double + porción de papas fritas.",choices:["Royal Brass","La Spicy","Americana","Double"]},
+{name:"Papas fritas",cat:"extras",price:7,desc:"Nunca son suficientes papas. Porción de papas fritas."}
+];
+let cart=[],selected=null,category="burgers";
+const money=n=>"S/ "+n.toFixed(2);
+function renderMenu(){const root=document.getElementById("menu");if(category==="bebidas"){root.innerHTML='<h2 class="section-title">Bebidas</h2><div class="drink-note"><b>Gaseosas y agua</b><br>Pregunta por los sabores disponibles de nuestras gaseosas y agua.</div>';return}
+const names={burgers:"Nuestras burgers",combos:"Combos Brass",extras:"Adicionales"};root.innerHTML='<h2 class="section-title">'+names[category]+'</h2><div class="products">'+products.filter(p=>p.cat===category).map(p=>`<article class="product"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-foot"><span class="price">${money(p.price)}</span><button class="add" onclick="openModal('${p.name}')">＋ Agregar</button></div></article>`).join("")+'</div>'}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.cat;renderMenu()}));
+function openModal(name){selected=products.find(p=>p.name===name);document.getElementById("modalTitle").textContent=selected.name+" · "+money(selected.price);document.getElementById("modalDesc").textContent=selected.desc;const cw=document.getElementById("choiceWrap"),ci=document.getElementById("choiceInput");if(selected.choices){cw.style.display="block";ci.innerHTML=selected.choices.map(v=>`<option value="${v}">${v}</option>`).join("")}else{cw.style.display="none";ci.innerHTML=""}document.getElementById("qtyInput").value=1;document.getElementById("notesInput").value="";document.getElementById("overlay").classList.add("show")}
+function closeModal(){document.getElementById("overlay").classList.remove("show")}
+function confirmAdd(){let q=Math.max(1,parseInt(document.getElementById("qtyInput").value)||1),notes=document.getElementById("notesInput").value.trim(),choice=selected.choices?document.getElementById("choiceInput").value:"";let displayName=selected.name+(choice?" — "+choice:"");let key=displayName+"|"+notes;let old=cart.find(x=>x.key===key);if(old)old.qty+=q;else cart.push({key,name:displayName,price:selected.price,qty:q,notes});closeModal();renderCart()}
+function renderCart(){let count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.qty*x.price,0);document.getElementById("cartCount").textContent=count;document.getElementById("total").textContent=money(total);let el=document.getElementById("cartItems");if(!cart.length){el.innerHTML='<div class="empty">Aún no agregaste productos.</div>';return}el.innerHTML=cart.map((x,i)=>`<div class="cart-item"><div class="cart-row"><span>${x.name}</span><span>${money(x.price*x.qty)}</span></div>${x.notes?`<div class="cart-sub">Nota: ${escapeHtml(x.notes)}</div>`:""}<div class="qty"><button onclick="changeQty(${i},-1)">−</button><b>${x.qty}</b><button onclick="changeQty(${i},1)">＋</button><button style="margin-left:auto;width:auto;padding:0 8px" onclick="removeItem(${i})">Quitar</button></div></div>`).join("")}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart()}function removeItem(i){cart.splice(i,1);renderCart()}function clearCart(){cart=[];renderCart()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function checkout(){if(!cart.length){alert("Agrega al menos un producto para continuar.");return}let lines=["¡Hola, Brass Burger! Quiero realizar este pedido:","",...cart.map(x=>`${x.qty} x ${x.name} — ${money(x.price*x.qty)}${x.notes?" (Nota: "+x.notes+")":""}`),"","TOTAL: "+money(cart.reduce((s,x)=>s+x.qty*x.price,0)),"","Por favor, confirmen disponibilidad y coordinación de entrega." ];let msg=encodeURIComponent(lines.join("\n"));window.open("https://wa.me/?text="+msg,"_blank")}
+renderMenu();renderCart();
+</script>
+</body></html>
